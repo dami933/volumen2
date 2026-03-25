@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peluquería Volumen 2 ZAWING - Madrid Centro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;line-height:1.6;color:#333;overflow-x:hidden;}
+        .container{max-width:1200px;margin:0 auto;padding:0 15px;}
+        
+        /* Header/Hero */
+        .hero{
+            height:100vh;
+            background:#000 url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZjhmOWZhIi8+CjxjaXJjbGUgY3g9IjYwMCIgY3k9IjQwMCIgcj0iMzAwIiBmaWxsPSIjRDRBRjM3IiBvcGFjaXR5PSIwLjMiLz4KPHN2ZyB4PSIyMDAiIHk9IjIwMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTUwIiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+CjxzdmcgeD0iNjAwIiB5PSIxMDAiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxNTAiIHI9IjEwMCIgZmlsbD0iI0ZGRkZGRiIvPjwvc3ZnPgo8L3N2Zz4K') center/cover;
+            display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative;
+        }
+        .hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(45deg,rgba(0,0,0,0.7),rgba(52,52,52,0.5));}
+        .hero-content{position:relative;z-index:2;}
+        .hero h1{font-size:clamp(2.5rem,8vw,5rem);font-weight:700;margin-bottom:1rem;}
+        .hero p{font-size:clamp(1rem,4vw,1.4rem);margin-bottom:2rem;max-width:600px;}
+        
+        .btn{display:inline-block;padding:16px 32px;margin:0 10px 15px 0;font-weight:600;text-decoration:none;border-radius:50px;transition:all .3s;font-size:1.1rem;}
+        .btn-primary{background:linear-gradient(45deg,#D4AF37,#FAD02C);color:#000;box-shadow:0 10px 30px rgba(212,175,55,0.4);}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(212,175,55,0.6);}
+        .btn-secondary{background:transparent;color:#fff;border:2px solid #D4AF37;}
+        .btn-secondary:hover{background:#D4AF37;}
+        
+        /* Sections */
+        section{padding:80px 0;}
+        .section-title{text-align:center;font-size:2.8rem;font-weight:700;margin-bottom:3rem;color:#000;}
+        .section-title::after{content:'';display:block;width:80px;height:4px;background:linear-gradient(45deg,#D4AF37,#FAD02C);margin:15px auto;}
+        
+        /* Services */
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;}
+        .service-card{background:#fff;padding:2.5rem;border-radius:20px;text-align:center;box-shadow:0 15px 50px rgba(0,0,0,0.08);transition:all .3s;border:1px solid #f0f0f0;}
+        .service-card:hover{transform:translateY(-10px);box-shadow:0 25px 70px rgba(0,0,0,0.15);}
+        .service-icon{font-size:4rem;color:#D4AF37;margin-bottom:1rem;}
+        .service-card h3{font-size:1.6rem;margin-bottom:1rem;color:#000;}
+        
+        /* About */
+        .about{background:linear-gradient(135deg,#f8f9fa 0%,#fff 100%);}
+        .about-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+        .about-stats{display:flex;gap:2.5rem;margin-top:2rem;flex-wrap:wrap;}
+        .stat{text-align:center;}
+        .stat-number{font-size:3.2rem;font-weight:700;color:#D4AF37;}
+        
+        /* Reviews */
+        .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;}
+        .review-card{background:#fff;padding:2.5rem;border-radius:20px;box-shadow:0 15px 50px rgba(0,0,0,0.08);border-left:6px solid #D4AF37;}
+        .stars{color:#D4AF37;font-size:1.4rem;margin-bottom:1rem;}
+        .review-author{font-weight:600;color:#333;margin-top:1.5rem;}
+        
+        /* Gallery */
+        .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+        .gallery-item{height:300px;background:linear-gradient(45deg,#D4AF37,#FAD02C);border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;font-weight:600;position:relative;overflow:hidden;}
+        .gallery-item::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:shine 3s infinite;}
+        @keyframes shine{0%{left:-100%}100%{left:100%;}}
+        
+        /* Location */
+        .location-content{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+        #map{height:450px;border-radius:20px;box-shadow:0 15px 50px rgba(0,0,0,0.1);}
+        .contact-info h3{font-size:1.8rem;margin-bottom:2rem;color:#D4AF37;}
+        .contact-item{display:flex;align-items:center;margin-bottom:1.8rem;font-size:1.1rem;}
+        .contact-item i{color:#D4AF37;margin-right:1rem;width:25px;font-size:1.4rem;}
+        .contact-item a{color:inherit;text-decoration:none;}
+        
+        /* CTA */
+        .cta{background:linear-gradient(135deg,#111 0%,#000 100%);color:#fff;text-align:center;padding:100px 0;}
+        .cta h2{font-size:3.2rem;margin-bottom:1rem;}
+        
+        /* Responsive */
+        @media(max-width:768px){
+            .hero h1{font-size:2.2rem;}
+            .btn{display:block;margin:10px auto;max-width:280px;text-align:center;}
+            .about-content,.location-content{grid-template-columns:1fr;gap:2.5rem;}
+            section{padding:60px 0;}
+            .services-grid{grid-template-columns:1fr;}
+            .about-stats{justify-content:center;}
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Peluquería Volumen 2 ZAWING</h1>
+                <p><strong>Especialistas en cortes, coloración y tratamientos</strong><br>Centro de Madrid • 4.9⭐ Google</p>
+                <a href="tel:+34620045542" class="btn btn-primary">📞 Reservar Cita</a>
+                <a href="https://wa.me/34620045542?text=Hola%2C%20quiero%20reservar%20cita" class="btn btn-secondary" target="_blank">💬 WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+        <div class="container">
+            <h2 class="section-title">Servicios Premium</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-scissors"></i></div>
+                    <h3>Corte Personalizado</h3>
+                    <p>Estilos únicos para hombre y mujer con técnicas actuales</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Coloración</h3>
+                    <p>Tonos perfectos sin dañar tu cabello</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-sparkles"></i></div>
+                    <h3>Mechas & Balayage</h3>
+                    <p>Ilumina tu look con estilo natural</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Tratamientos</h3>
+                    <p>Reparación profunda y cuidado intensivo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <h2 class="section-title">Volumen 2 ZAWING</h2>
+            <div class="about-content">
+                <div>
+                    <h2 style="font-size:2.5rem;margin-bottom:1.5rem;">Tu peluquería de confianza</h2>
+                    <p>Equipo profesional con <strong>10+ años de experiencia</strong>. Atención personalizada en el corazón de Madrid.</p>
+                    <p><strong>4.9⭐</strong> - Más de 100 reseñas excelentes en Google</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">4.9</div>
+                            <div>⭐ Google</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">500+</div>
+                            <div>Clientes</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">10+</div>
+                            <div>Años</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="position:relative;">
+                    <div style="width:100%;height:450px;background:linear-gradient(135deg,#D4AF37,#FAD02C);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#fff;font-weight:600;box-shadow:0 25px 70px rgba(212,175,55,0.3);">🏆 Salón Premium</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section id="reseñas">
+        <div class="container">
+            <h2 class="section-title">Opiniones Reales</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Trato excelente y resultado espectacular. Profesionales de verdad."</p>
+                    <div class="review-author">María González</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Mejor peluquería de Madrid. Calidad-precio imbatible."</p>
+                    <div class="review-author">Carlos Ruiz</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Mi pelo nunca estuvo tan bonito. 100% recomendable."</p>
+                    <div class="review-author">Laura Pérez</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria">
+        <div class="container">
+            <h2 class="section-title">Resultados Reales</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">Antes/Después</div>
+                <div class="gallery-item">Balayage</div>
+                <div class="gallery-item">Corte Moderno</div>
+                <div class="gallery-item">Coloración</div>
+                <div class="gallery-item">Tratamiento</div>
+                <div class="gallery-item">Estilo Natural</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="container">
+            <h2 class="section-title">Ven a vernos</h2>
+            <div class="location-content">
+                <div id="map" style="background:linear-gradient(135deg,#D4AF37,#FAD02C);height:450px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.8rem;font-weight:600;box-shadow:0 15px 50px rgba(212,175,55,0.3);">
+                    📍 Costanilla de Santiago, 2
+                </div>
+                <div class="contact-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Dirección exacta</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-pin"></i>
+                        Costanilla de Santiago, 2<br><strong>Madrid 28004</strong>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+34620045542"><strong>620 04 55 42</strong></a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/34620045542" target="_blank"><strong>WhatsApp 24h</strong></a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <strong>L-V 10-20h | Sáb 10-15h</strong>
+                    </div>
+                    <a href="https://maps.app.goo.gl/P34DfcqJWaUAdBWTA" target="_blank" class="btn btn-primary">🗺️ Abrir Maps</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta">
+        <div class="container">
+            <h2>¡Reserva Ahora!</h2>
+            <p>Tu transformación te está esperando</p>
+            <a href="tel:+34620045542" class="btn btn-primary" style="font-size:1.3rem;padding:20px 50px;">📲 LLAMAR YA</a>
+        </div>
+    </section>
+</body>
+</html>
